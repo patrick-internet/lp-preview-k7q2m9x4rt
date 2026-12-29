@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Get found in every town you serve | Multi Location SEO | Patrick Internet</title>
-<meta name="description" content="Dedicated search pages for every location you genuinely work, from Patrick Internet in Weston-super-Mare. Buy one location page, get one free, once the setup is done.">
+<title>Location page content, built and improved over six months | Multi Location SEO | Patrick Internet</title>
+<meta name="description" content="Written location page content for every area you genuinely serve, from Patrick Internet in Weston-super-Mare. A six-month programme: we write a quarter of your pages each month, then analyse and improve each batch using Google Search Console. Works with any website.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://www.patrickinternet.co.uk/seo/multi-location-seo/">
 <style>
@@ -202,9 +202,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .compare-table td:last-child{font-weight:700;color:var(--dark)}
 .compare-table tbody th{font-weight:700;color:var(--dark);width:22%;background:#fff}
 .compare-table tbody tr:last-child th,.compare-table tbody tr:last-child td{border-bottom:0}
+/* On phones the comparison stacks, so every column is readable without sideways scrolling */
 @media (max-width:699px){
-  .compare-table{font-size:14px;min-width:640px}
-  .compare-table th,.compare-table td{padding:12px}
+  .table-scroll{overflow-x:visible}
+  .compare-table,.compare-table tbody,.compare-table tr,.compare-table th,.compare-table td{display:block;width:100%}
+  .compare-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .compare-table tbody tr{padding:20px 0;border-bottom:1px solid var(--line)}
+  .compare-table tbody tr:first-child{padding-top:0}
+  .compare-table tbody tr:last-child{border-bottom:0;padding-bottom:0}
+  .compare-table tbody th{width:auto;padding:0 0 12px;border-bottom:0;font-size:18px;background:transparent}
+  .compare-table td{padding:0 0 12px;border-bottom:0;font-size:16px}
+  .compare-table td:last-child{padding-bottom:0}
+  .compare-table td::before{
+    content:attr(data-label);display:block;margin:0 0 2px;
+    font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  }
+  .compare-table td:last-child::before{color:var(--blue)}
 }
 
 /* Reviews */
@@ -227,58 +240,84 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   .review-grid{grid-template-columns:1fr;gap:32px}
 }
 
-/* Offer builder */
-.offer-note{
-  display:inline-block;margin:0 0 16px;padding:4px 10px;
+/* Programme (replaces the v1 offer builder) */
+.draft-note{
+  margin:0 0 16px;
   font-size:14px;font-weight:700;color:var(--dark);
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
 }
-.offer-layout{
-  display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;
+.programme-layout{
+  display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:start;
 }
-.pack-label{display:block;font-weight:700;margin:0 0 12px;color:var(--dark)}
-.packs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
-.pack{
-  appearance:none;background:#fff;border:1px solid var(--line);
-  color:var(--dark);font-family:var(--font);font-size:15px;font-weight:700;
-  padding:10px 16px;min-height:44px;border-radius:var(--radius);cursor:pointer;
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline > li:not(:last-child)::before{
+  content:"";position:absolute;left:23px;top:24px;bottom:-24px;width:3px;background:var(--blue);
 }
-.pack[aria-pressed="true"],.pack.is-active{
-  border-color:var(--blue);background:var(--blue-light);color:var(--dark);
+.timeline li{
+  position:relative;display:grid;grid-template-columns:48px 1fr;gap:20px;
+  padding:0 0 32px;
 }
-.stepper{display:flex;align-items:center;gap:12px;margin:0 0 24px}
-.stepper button{
-  width:44px;height:44px;border:1px solid var(--line);background:#fff;
-  font-size:22px;line-height:1;font-family:var(--font);color:var(--dark);
-  border-radius:var(--radius);cursor:pointer;
+.timeline li:last-child{padding-bottom:0}
+.tl-month{
+  position:relative;z-index:1;
+  width:48px;height:48px;border-radius:50%;
+  background:var(--blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:700;line-height:1;
 }
-.stepper button:hover{border-color:var(--blue)}
-.stepper output{font-size:18px;font-weight:700;color:var(--dark);min-width:8ch}
-.tally{
-  margin:0;padding:0;list-style:none;
-  font-size:16px;
+.timeline li:last-child .tl-month{background:var(--green);color:var(--dark)}
+.tl-body h3{margin:8px 0 10px;font-size:1.25rem;line-height:1.25;color:var(--dark)}
+.tl-tasks{list-style:none;margin:0;padding:0}
+.tl-tasks li{
+  display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:baseline;
+  padding:0 0 6px;
 }
-.tally li{
-  display:flex;justify-content:space-between;gap:16px;
-  padding:12px 0;border-bottom:1px solid var(--line);
-  white-space:nowrap;
+.tl-tasks li:last-child{padding-bottom:0}
+.task{
+  font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  line-height:1.5;
 }
-.tally li span:first-child{white-space:normal}
-.tally .total{font-size:20px;font-weight:700;color:var(--dark);border-bottom:0;padding-top:16px}
-.tally .save{color:var(--blue);font-weight:700}
-.tally .placeholder{font-size:14px;font-weight:400;color:var(--muted);white-space:normal}
-.bonuses{margin:24px 0 0;padding:0;list-style:none}
-.bonuses li{position:relative;padding:0 0 8px 20px}
-.bonuses li::before{content:"–";position:absolute;left:0;color:var(--blue);font-weight:700}
-.guarantee{
-  margin:32px 0 0;padding-top:24px;border-top:1px solid var(--line);
+.task--build{color:var(--blue)}
+.task--analyse{color:#3f7a3d}
+.task--improve{color:var(--accent)}
+.task--review{color:var(--dark)}
+.timeline-key{
+  display:flex;flex-wrap:wrap;gap:6px 24px;margin:0 0 28px;padding:0;list-style:none;
+  font-size:15px;color:var(--text);
 }
-.guarantee h3{margin:0 0 8px;font-size:1.25rem;color:var(--dark)}
-@media (max-width:899px){
-  .offer-layout{grid-template-columns:1fr;gap:32px}
-  .tally li{white-space:normal;flex-wrap:wrap}
-}
+.timeline-key .task{margin-right:6px}
 
+.programme-side h3{margin:0 0 8px;font-size:1.25rem;line-height:1.3;color:var(--dark)}
+.programme-side h3:not(:first-child){margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.programme-side p{margin:0 0 12px}
+.programme-side p:last-child{margin-bottom:0}
+.ticks{margin:0 0 12px;padding:0;list-style:none}
+.ticks li{position:relative;padding:0 0 10px 28px}
+.ticks li::before{
+  content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;
+  border-left:3px solid var(--green);border-bottom:3px solid var(--green);
+  transform:rotate(-45deg);
+}
+.price-line{font-size:20px;font-weight:700;color:var(--dark);line-height:1.35}
+.small-note{font-size:15px;color:var(--muted)}
+
+/* Content formats */
+.formats{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin:0 0 32px}
+.formats h3{margin:0 0 8px;font-size:1.25rem;line-height:1.3;color:var(--dark)}
+.formats p{margin:0}
+.addon{margin:0;padding-top:24px;border-top:1px solid var(--line);max-width:48em}
+.addon strong{color:var(--dark)}
+
+@media (max-width:899px){
+  .programme-layout{grid-template-columns:1fr;gap:40px}
+  .formats{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:479px){
+  .timeline li{grid-template-columns:40px 1fr;gap:14px}
+  .timeline > li:not(:last-child)::before{left:19px;top:20px;bottom:-20px}
+  .tl-month{width:40px;height:40px;font-size:18px}
+  .tl-body h3{margin-top:6px}
+  .tl-tasks li{grid-template-columns:1fr;gap:0}
+}
 /* FAQ */
 .faq-list{margin:0;padding:0;list-style:none;max-width:800px}
 .faq-list li{border-top:1px solid var(--line)}
@@ -352,7 +391,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
       <div>
         <p class="eyebrow">Multi Location SEO</p>
         <h1>Get found on Google in every town you actually serve</h1>
-        <p class="lead">Eight reasons service businesses use dedicated search pages — not one generic homepage — to pick up work across the locations they cover. And once the setup’s done, we’ll build you two location pages for the price of one.</p>
+        <p class="lead">Eight reasons multi-location businesses choose a six-month build-and-improve programme for their location pages. We write the content for every area you serve, a quarter of the pages each month, then analyse and improve each batch so the pages keep getting better.</p>
         <ul class="proof-row">
           <li><span class="stars" aria-hidden="true">★★★★★</span> 5.0 on Google</li>
           <li>Top Rated in Weston-super-Mare</li>
@@ -360,7 +399,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
         </ul>
         <div class="btn-wrap">
           <a class="btn" href="https://www.patrickinternet.co.uk/book-a-discovery-call/">Book a call about your locations</a>
-          <span class="btn-micro">Pick a time that suits you. We’ll look at your website and the areas you serve.</span>
+          <span class="btn-micro">Pick a time that suits you. We’ll look at your website, the areas you serve and how the six-month programme would work for you.</span>
         </div>
       </div>
       <div class="hero-media">
@@ -371,7 +410,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 
   <section class="section" id="reasons">
     <div class="wrap">
-      <h2>Eight reasons this works for businesses that cover more than one place</h2>
+      <h2>Eight reasons multi-location businesses choose a six-month build-and-improve programme</h2>
       <p class="section-intro">If you work across a county, a cluster of towns or a whole region, your website probably only talks clearly about the place you’re based. That’s the problem this is built to fix.</p>
 
       <div class="reasons-list">
@@ -426,7 +465,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
         </article>
 
         <div class="mid-cta">
-          <p>Want pages that belong on your website, not a pile of thin copies?</p>
+          <p>Want location content that belongs on your website, not a pile of thin copies?</p>
           <div class="btn-wrap">
             <a class="btn" href="https://www.patrickinternet.co.uk/book-a-discovery-call/">See how we’d structure your pages</a>
             <span class="btn-micro">We’ll talk through locations that have a real business case.</span>
@@ -436,26 +475,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
         <article class="reason reason--text">
           <div class="reason-copy">
             <p class="num">Reason 5</p>
-            <h3>It can go on the website you already have</h3>
-            <p>In most cases we add the pages into your current site, after looking at the structure, your services and where you already rank. They’re linked in so visitors and search engines can find them naturally — not dropped in as a disconnected microsite.</p>
-            <p>It works particularly well with WordPress, but it isn’t limited to WordPress. What matters is that the site can support the page structure, the content, the metadata and the internal links the work needs.</p>
+            <h3>Written content for the website you already have, whatever it’s built on</h3>
+            <p>We supply the written content for your location pages. There’s no design or styling involved, so it works with WordPress, Webflow, Wix, Squarespace, AI-built HTML sites and others. You add it to your own pages, in your own layout and branding.</p>
+            <p>WordPress customers get the content as a CSV, plus a plugin that creates custom fields, so the text drops into whichever editor you use. Other platforms get a CSV, or plain text or Markdown split by section. And if you’d rather we put the content into your website for you, that’s an optional paid add-on.</p>
           </div>
         </article>
 
         <article class="reason reason--text">
           <div class="reason-copy">
             <p class="num">Reason 6</p>
-            <h3>Start with the towns that pay, then add more — two for the price of one</h3>
-            <p>There’s no magic number of locations. We recommend starting where it makes commercial sense: places you genuinely serve, where people are searching, and where a new customer would be worth winning. You can begin with a handful and grow to dozens, or more, later.</p>
-            <p>The research and setup is the bulk of the work. Once that’s done, extra pages are much lighter to add — so we’re offering two location pages for the price of one on the pages themselves. Choose how many locations you want to cover, and you’ll see the saving in the offer below.</p>
+            <h3>Built in batches, so each batch learns from the last</h3>
+            <p>Pages written all at once and handed over are never looked at again. In this programme, a quarter of your location pages are written in each of the first four months. The month after a batch goes live, we check it in Google Search Console: whether the pages are indexed, which searches they show for, how often they’re seen and clicked, and where they rank.</p>
+            <p>What the early batches show shapes how the later ones are written, and each batch is then improved in its turn. By month six, every batch has been built, analysed and improved.</p>
           </div>
         </article>
 
         <div class="mid-cta">
-          <p>See what two-for-one looks like for the number of towns you want to cover.</p>
+          <p>See what happens in each of the six months.</p>
           <div class="btn-wrap">
-            <a class="btn" href="#offer">Build your location offer</a>
-            <span class="btn-micro">Pick a package or set the number of pages. Draft figures, confirmed on the call.</span>
+            <a class="btn" href="#programme">See the six-month plan</a>
+            <span class="btn-micro">Month by month: what we build, analyse and improve.</span>
           </div>
         </div>
 
@@ -463,7 +502,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
           <div class="reason-copy">
             <p class="num">Reason 7</p>
             <h3>You can target more than one service in the same town</h3>
-            <p>If people search for several of your services in one place — kitchens and bathrooms, or commercial and domestic work — we can build the site around both the service and the location. Where there’s enough search intent, those combinations get their own pages, rather than asking one page to rank for everything.</p>
+            <p>If people search for several of your services in one place — kitchens and bathrooms, or commercial and domestic work — we can write content around both the service and the location. Where there’s enough search intent, those combinations get their own pages, rather than asking one page to rank for everything.</p>
           </div>
         </article>
 
@@ -490,53 +529,53 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   <section class="section section--tint-blue" id="compare">
     <div class="wrap">
       <h2>How this compares with the usual alternatives</h2>
-      <p class="section-intro">Most businesses in your position are choosing between one catch-all page, a monthly SEO retainer, or doing it themselves. Here’s how Multi Location SEO sits against those.</p>
+      <p class="section-intro">Most businesses in your position are choosing between one catch-all page, having a set of location pages written once, or doing it themselves. Here’s how the six-month programme sits against those.</p>
       <div class="table-scroll">
         <table class="compare-table">
           <thead>
             <tr>
               <th scope="col">What you get</th>
               <th scope="col">One generic page</th>
-              <th scope="col">Typical monthly SEO</th>
-              <th scope="col">Patrick Internet Multi Location SEO</th>
+              <th scope="col">Location pages written once</th>
+              <th scope="col">Patrick Internet six-month programme</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">A page for each town you serve</th>
-              <td>No — the homepage or a single service page has to cover everything</td>
-              <td>Sometimes, often as a vague deliverable</td>
-              <td>Yes — dedicated, search-focused pages for locations you genuinely serve</td>
+              <th scope="row">Content for each town you serve</th>
+              <td data-label="One generic page">No — the homepage or a single service page has to cover everything</td>
+              <td data-label="Location pages written once">Yes — a page’s worth of content for each location</td>
+              <td data-label="Patrick Internet six-month programme">Yes — written content for each location you genuinely serve, delivered in four monthly batches</td>
             </tr>
             <tr>
               <th scope="row">Written for real local searches</th>
-              <td>Only for the place you’re based</td>
-              <td>Varies; thin “town name” pages are common</td>
-              <td>Each page is built around service, location and search intent — not a find-and-replace template</td>
+              <td data-label="One generic page">Only for the place you’re based</td>
+              <td data-label="Location pages written once">Varies; thin “town name” copies are common</td>
+              <td data-label="Patrick Internet six-month programme">Each page is written around service, location and search intent — not a find-and-replace template</td>
             </tr>
             <tr>
-              <th scope="row">Fake offices or doorway pages</th>
-              <td>Not usually</td>
-              <td>A risk with some providers</td>
-              <td>No. We only target areas you actually cover</td>
+              <th scope="row">Works with your website</th>
+              <td data-label="One generic page">Yes</td>
+              <td data-label="Location pages written once">Depends on the provider</td>
+              <td data-label="Patrick Internet six-month programme">Yes — written content for any website: a CSV and plugin for WordPress, or a CSV, plain text or Markdown for other platforms</td>
             </tr>
             <tr>
-              <th scope="row">Lives on your website</th>
-              <td>Yes</td>
-              <td>Not always — some work sits off-site</td>
-              <td>Yes. Pages are added into your existing site in most cases</td>
+              <th scope="row">Checked after the pages go live</th>
+              <td data-label="One generic page">Not usually</td>
+              <td data-label="Location pages written once">Rarely — the job ends at delivery</td>
+              <td data-label="Patrick Internet six-month programme">Yes — each batch is analysed in Google Search Console the month after it’s built</td>
             </tr>
             <tr>
-              <th scope="row">Easy to add more locations later</th>
-              <td>You’d be starting again</td>
-              <td>Usually a new proposal or retainer change</td>
-              <td>Yes — scalability is one of the main advantages, and extra pages are two for one</td>
+              <th scope="row">Improved over time</th>
+              <td data-label="One generic page">Only if you rewrite it yourself</td>
+              <td data-label="Location pages written once">Only if you order more work</td>
+              <td data-label="Patrick Internet six-month programme">Yes — each batch is improved, and lessons from earlier batches shape how later ones are written</td>
             </tr>
             <tr>
               <th scope="row">How you pay</th>
-              <td>Cheap, but you’re invisible in most of your patch</td>
-              <td>An ongoing retainer, often with unclear output</td>
-              <td>A one-off setup, then location pages — with two-for-one on the pages. Draft figures below</td>
+              <td data-label="One generic page">Cheap, but you’re invisible in most of your patch</td>
+              <td data-label="Location pages written once">Usually a one-off fee for the writing</td>
+              <td data-label="Patrick Internet six-month programme">A fixed monthly fee for six months, agreed on your discovery call</td>
             </tr>
           </tbody>
         </table>
@@ -597,48 +636,135 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
     </div>
   </section>
 
-  <section class="section section--tint-green" id="offer">
+  <section class="section section--tint-green" id="programme">
     <div class="wrap">
-      <p class="offer-note">Draft offer and draft prices — confirm before this page goes live</p>
-      <h2>Buy one location page, get one free</h2>
-      <p class="section-intro">The research and setup is the heavy lifting. Once that’s done, every location page you pay for is matched with a second page on us. Choose how many locations you want to cover. The figures below are placeholders, based on prices previously listed for this service, and need to be confirmed on a call.</p>
+      <p class="draft-note">Draft programme — confirm the terms and fees before this page goes live</p>
+      <h2>The six-month build-and-improve programme</h2>
+      <p class="section-intro">Your location pages are written a quarter at a time over the first four months. Each batch is analysed the month after it’s built and improved the month after that, so every batch benefits from what the earlier ones showed. Here’s what happens each month.</p>
 
-      <div class="offer-layout">
+      <div class="programme-layout">
         <div>
-          <span class="pack-label" id="pack-label">Choose a starting pack</span>
-          <div class="packs" role="group" aria-labelledby="pack-label">
-            <button type="button" class="pack" data-pages="10">10 locations</button>
-            <button type="button" class="pack" data-pages="20">20 locations</button>
-            <button type="button" class="pack is-active" data-pages="30" aria-pressed="true">30 locations</button>
-            <button type="button" class="pack" data-pages="40">40 locations</button>
-          </div>
-          <span class="pack-label" id="step-label">Or set the number of location pages</span>
-          <div class="stepper">
-            <button type="button" id="pages-down" aria-label="Fewer location pages">−</button>
-            <output id="pages-output" for="pages-down pages-up" aria-live="polite">30 locations</output>
-            <button type="button" id="pages-up" aria-label="More location pages">+</button>
-          </div>
-          <p class="btn-micro" style="margin:0">Even numbers only, from 10 to 80, so the two-for-one stays exact. 30 was previously recommended as a strong starting point.</p>
+          <ul class="timeline-key" aria-label="What the labels mean">
+            <li><span class="task task--build">Build</span>New pages written</li>
+            <li><span class="task task--analyse">Analyse</span>Checked in Search Console</li>
+            <li><span class="task task--improve">Improve</span>Updated content supplied</li>
+          </ul>
+          <ol class="timeline">
+            <li>
+              <span class="tl-month" aria-hidden="true">1</span>
+              <div class="tl-body">
+                <h3>Month 1</h3>
+                <ul class="tl-tasks">
+                  <li><span class="task task--build">Build</span><span>Batch 1: the first 25% of your location pages.</span></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <span class="tl-month" aria-hidden="true">2</span>
+              <div class="tl-body">
+                <h3>Month 2</h3>
+                <ul class="tl-tasks">
+                  <li><span class="task task--build">Build</span><span>Batch 2: the next 25% of your pages.</span></li>
+                  <li><span class="task task--analyse">Analyse</span><span>Batch 1: checked in Google Search Console.</span></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <span class="tl-month" aria-hidden="true">3</span>
+              <div class="tl-body">
+                <h3>Month 3</h3>
+                <ul class="tl-tasks">
+                  <li><span class="task task--build">Build</span><span>Batch 3: the next 25% of your pages, written with what batch 1 showed.</span></li>
+                  <li><span class="task task--analyse">Analyse</span><span>Batch 2.</span></li>
+                  <li><span class="task task--improve">Improve</span><span>Batch 1: updated content based on the analysis.</span></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <span class="tl-month" aria-hidden="true">4</span>
+              <div class="tl-body">
+                <h3>Month 4</h3>
+                <ul class="tl-tasks">
+                  <li><span class="task task--build">Build</span><span>Batch 4: the final 25% of your pages.</span></li>
+                  <li><span class="task task--analyse">Analyse</span><span>Batch 3.</span></li>
+                  <li><span class="task task--improve">Improve</span><span>Batch 2.</span></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <span class="tl-month" aria-hidden="true">5</span>
+              <div class="tl-body">
+                <h3>Month 5</h3>
+                <ul class="tl-tasks">
+                  <li><span class="task task--analyse">Analyse</span><span>Batch 4.</span></li>
+                  <li><span class="task task--improve">Improve</span><span>Batch 3.</span></li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <span class="tl-month" aria-hidden="true">6</span>
+              <div class="tl-body">
+                <h3>Month 6</h3>
+                <ul class="tl-tasks">
+                  <li><span class="task task--improve">Improve</span><span>Batch 4.</span></li>
+                  <li><span class="task task--review">Review</span><span>A full review of all your location pages, and a plan for the next areas to cover.</span></li>
+                </ul>
+              </div>
+            </li>
+          </ol>
         </div>
-        <div>
-          <ul class="tally" id="tally" aria-live="polite">
-            <!-- filled by script -->
+
+        <div class="programme-side">
+          <h3>What’s included</h3>
+          <ul class="ticks">
+            <li>Written content for every location page, split into clear sections</li>
+            <li>A CSV and custom-field plugin for WordPress, or a CSV, plain text or Markdown for other platforms</li>
+            <li>Monthly analysis of each batch in Google Search Console</li>
+            <li>Updated content for each batch after it’s analysed</li>
+            <li>A full review and a plan for your next areas in month 6</li>
           </ul>
-          <ul class="bonuses">
-            <li>Included: a location opportunity map of the areas worth targeting first</li>
-            <li>Included: a review of your Google Business Profile as part of setup</li>
-            <li>Pages are added to your existing website in most cases</li>
-          </ul>
+
+          <h3>What we look at in the analysis</h3>
+          <p>Google Search Console shows whether your pages are indexed, which searches they appear for, how often they’re shown and clicked, and where they rank. You’ll need to give us access to your Search Console so we can see this.</p>
+          <p>New pages can take a few weeks to be indexed and start appearing in searches, so the first look at a batch is mostly about indexing and early impressions. By the time we improve it, there’s more to go on.</p>
+
+          <h3>How you receive improvements</h3>
+          <p>Improvements arrive as updated content for you to swap in, unless you’ve chosen the paid add-on for us to put the content into your website.</p>
+
+          <h3>Price</h3>
+          <!-- PRICES: no prices are set yet. When Chris confirms them, replace the line below with the real figures, e.g. "Setup fee: £X, then £X a month for six months (excluding VAT)". Keep any unconfirmed figure clearly marked as a placeholder. -->
+          <p class="price-line">Fixed monthly fee, agreed on your discovery call.</p>
+          <p class="small-note">We’ll confirm the fee, what’s included and any add-on costs on the call, before you commit to anything.</p>
+
           <div class="guarantee">
             <h3>Our proposed guarantee</h3>
-            <p>If a new location page isn’t indexed in Google within 28 days of going live, we’ll keep working on it at no extra charge until it is. We don’t promise a particular ranking or a set number of enquiries — that depends on competition, your existing website and the locations you target. This guarantee is a proposed term and needs to be confirmed before launch.</p>
+            <p>If a new location page isn’t indexed in Google within 28 days of going live, we’ll keep working on its content at no extra charge until it is. Because each batch is analysed the month after it’s built, indexing is one of the first things we check. We don’t promise a particular ranking or a set number of enquiries — that depends on competition, your existing website and the locations you target. This guarantee is a proposed term and needs to be confirmed before launch.</p>
           </div>
+
           <div class="btn-wrap" style="margin-top:24px">
-            <a class="btn btn--block" href="https://www.patrickinternet.co.uk/book-a-discovery-call/" id="offer-cta">Book a call to confirm this 30-page offer</a>
-            <span class="btn-micro">You’ll talk through locations, your current website and the draft figures. Or enquire at 01934 533361 / <a href="https://www.patrickinternet.co.uk/contact/">the contact form</a>.</span>
+            <a class="btn btn--block" href="https://www.patrickinternet.co.uk/book-a-discovery-call/">Book a call about the six-month programme</a>
+            <span class="btn-micro">We’ll talk through your locations, your website and the monthly fee. Or enquire at 01934 533361 / <a href="https://www.patrickinternet.co.uk/contact/">the contact form</a>.</span>
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="formats">
+    <div class="wrap">
+      <h2>Written content, ready for your website</h2>
+      <p class="section-intro">The programme supplies written location page content, not designed pages. You receive the words for each page, split into the same sections every time, and add them to your own website in your own layout.</p>
+      <div class="formats">
+        <div>
+          <h3>WordPress websites</h3>
+          <p>You get the content as a CSV, plus a plugin that creates custom fields for each section. The text can then be inserted into your pages in whichever editor you use.</p>
+        </div>
+        <div>
+          <h3>Webflow, Wix, Squarespace, AI-built sites and others</h3>
+          <p>You get the same content as a CSV, or as plain text or Markdown split by section, ready to add to your own pages.</p>
+        </div>
+      </div>
+      <p class="addon"><strong>Optional add-on:</strong> if you’d rather not add the content yourself, we can put it into your website for you, for an extra fee. That’s available whether or not we host your site.</p>
     </div>
   </section>
 
@@ -654,6 +780,42 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
         </li>
         <li>
           <details>
+            <summary>What do I actually receive?</summary>
+            <p>Written content for each location page, split into sections. It isn’t designed or styled, so it fits into the layout and branding you already have. WordPress customers receive a CSV and a plugin that creates custom fields, so the text drops into whichever editor they use. Other platforms receive a CSV, or plain text or Markdown split by section.</p>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>Will it work with my website?</summary>
+            <p>Yes. Because we supply written content rather than designed pages, it works with WordPress, Webflow, Wix, Squarespace, AI-built HTML sites and other platforms. If you’d like us to put the content into your website for you, that’s an optional paid add-on, whether or not we host your site.</p>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>How does the six-month programme work?</summary>
+            <p>In month 1 we write the first 25% of your location pages. In each of months 2, 3 and 4 we write another 25%, so all the pages are built by the end of month 4. Each batch is analysed in Google Search Console the month after it’s built, and improved the month after that. In month 6 we improve the last batch, review all your pages and plan the next areas to cover.</p>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>What do you need from me for the analysis?</summary>
+            <p>Access to your Google Search Console, so we can see whether your pages are indexed, which searches they appear for, how often they’re shown and clicked, and where they rank. If you don’t have Search Console set up yet, we can talk you through it on the call.</p>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>How do I get the improved content?</summary>
+            <p>Improvements arrive as updated content in the same format as the original, for you to swap in. If you’ve chosen the paid add-on, we put the updated content into your website for you.</p>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary>How much does it cost?</summary>
+            <p>The programme is a fixed monthly fee for six months. We’ll agree the fee with you on your discovery call, along with the cost of the optional add-on if you’d like us to put the content into your website.</p>
+          </details>
+        </li>
+        <li>
+          <details>
             <summary>Do I need an office in every location?</summary>
             <p>No. Local SEO usually focuses on visibility around your main business location, including your website and Google Business Profile. Multi Location SEO extends your organic visibility into other areas you serve, using pages built for those service-and-location searches — not a fake branch address.</p>
           </details>
@@ -661,37 +823,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
         <li>
           <details>
             <summary>How many locations should I target?</summary>
-            <p>There isn’t a fixed number. We recommend starting with places you genuinely serve, where there’s relevant search demand, and where a new customer would be valuable. The structure can then grow from a handful of locations to dozens, or potentially hundreds. The offer builder above starts at 10 and highlights 30, which was previously recommended as a strong starting point — we’ll confirm what’s right for you on the call.</p>
-          </details>
-        </li>
-        <li>
-          <details>
-            <summary>How does the two-for-one offer work?</summary>
-            <p>You pay a one-off research and setup fee, then you choose how many location pages you want in total. You pay for half of those pages and we include the other half at no extra page charge. The draft figures in the offer builder use previously listed prices and need to be confirmed before this page goes live. Additional services may involve further research; we’ll say so clearly if they do.</p>
-          </details>
-        </li>
-        <li>
-          <details>
-            <summary>Can you add the pages to my existing website?</summary>
-            <p>Yes. In most cases Multi Location SEO can be integrated into the site you already have. We look at your current structure, services and rankings first, so the new pages fit logically rather than sitting as a disconnected set of URLs.</p>
+            <p>There isn’t a fixed number. We recommend starting with places you genuinely serve, where there’s relevant search demand, and where a new customer would be valuable. The pages are then split into four batches across the first four months, and the month 6 plan looks at which areas to cover next.</p>
           </details>
         </li>
         <li>
           <details>
             <summary>Will the pages be duplicate content?</summary>
-            <p>They shouldn’t be. We don’t recommend creating hundreds of copies of the same page and changing the location name. Each page should be built around the relevant service, location and search intent, with enough useful difference to justify the page.</p>
+            <p>They shouldn’t be. We don’t recommend creating hundreds of copies of the same page and changing the location name. Each page should be written around the relevant service, location and search intent, with enough useful difference to justify the page.</p>
           </details>
         </li>
         <li>
           <details>
             <summary>How long does it take to rank?</summary>
-            <p>There is no guaranteed ranking timeframe. It depends on competition, your existing website authority, the search term, the location, the content, internal links and backlinks. We monitor indexation, impressions, rankings, clicks and enquiries so we can see how pages are progressing, rather than relying on a fixed ranking promise. The proposed guarantee covers indexation, not a particular position.</p>
+            <p>There is no guaranteed ranking timeframe. It depends on competition, your existing website authority, the search term, the location, the content, internal links and backlinks. New pages can take a few weeks to be indexed and start appearing in searches. That’s why each batch is analysed the month after it’s built and improved the month after that, once there’s more data to work with. The proposed guarantee covers indexation, not a particular position.</p>
           </details>
         </li>
         <li>
           <details>
-            <summary>Can I add more locations later?</summary>
-            <p>Yes. That’s one of the main advantages. You can start with your priority locations and expand as the campaign develops. Under this offer, additional location pages are also two for one, subject to the confirmed terms.</p>
+            <summary>What happens after the six months?</summary>
+            <p>In month 6 you get a full review of all your location pages and a plan for the next areas to cover. If you want to carry on, that plan can lead into another cycle for new areas. We’ll talk through the options with you before the programme ends.</p>
           </details>
         </li>
       </ul>
@@ -701,8 +851,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   <section class="section section--tint-blue" id="talk">
     <div class="wrap final">
       <div>
-        <h2>Ready to talk about the areas you want to target?</h2>
-        <p class="section-intro">Whether you already know which locations to focus on, or you want a hand mapping them, we can look at your existing website and talk through the best way in. Book a discovery call with the team, or call us about a new project.</p>
+        <h2>Ready to talk about your location pages?</h2>
+        <p class="section-intro">Whether you already know which locations to focus on, or you want a hand working them out, we can look at your existing website and talk through how the six-month programme would work for you. Book a discovery call with the team, or call us about a new project.</p>
         <div class="btn-wrap">
           <a class="btn" href="https://www.patrickinternet.co.uk/book-a-discovery-call/">Book a discovery call</a>
           <span class="btn-micro">Or call 01934 533361. New sales enquiries only — hosting support is through your client account.</span>
@@ -729,7 +879,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
   <div class="wrap">
     <p class="addr">Patrick Internet · The Stable Creative Hub, 3–6 Wadham Street, Weston-super-Mare, BS23 1JY · 01934 533361<br>Registered office: 4 Cranwell Road, Locking Parklands, Weston-super-Mare, North Somerset, BS24 7GF</p>
     <p>This page is an advertisement for Patrick Internet’s Multi Location SEO service. It is not a Google result and it is not impartial editorial advice. Rankings, traffic and enquiries are not guaranteed and depend on factors including competition, your existing website and the locations you target.</p>
-    <p>Prices and pack figures on this page are placeholders for confirmation. They are based on amounts previously listed for this service (a one-off research and development fee of £1,275, £50 per location page, a previously stated minimum of 10 pages and a recommendation of 30). Those figures do not currently appear on the live service page and must be confirmed before this landing page is used in advertising. Prices on other Patrick Internet packages are described as excluding VAT; treat the figures here the same way unless we tell you otherwise. The two-for-one offer, included bonuses and indexation guarantee are proposed commercial terms and also need to be confirmed.</p>
+    <p>No prices are shown on this page because the fees for the six-month programme have not yet been set. The monthly fee, and the fee for the optional add-on of putting the content into your website, are agreed on a discovery call. The six-month programme, its terms and the indexation guarantee are proposed commercial terms and need to be confirmed before this landing page is used in advertising.</p>
     <p>Reviews are verbatim Google reviews displayed on patrickinternet.co.uk via a Trustindex widget labelled “Posted on Google”. The 5.0 rating and Top Rated Company in Weston-super-Mare wording are taken from that same widget. We have not stated a review count here because publicly listed counts differ by source. Shortened reviews use an ellipsis in place of omitted sentences. No reviews, ratings or results have been invented.</p>
     <p><a href="https://www.patrickinternet.co.uk/">patrickinternet.co.uk</a> · <a href="https://www.patrickinternet.co.uk/contact/">Contact</a> · <a href="https://www.patrickinternet.co.uk/seo/multi-location-seo/">Multi Location SEO</a></p>
   </div>
@@ -737,94 +887,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 
 <div class="sticky" role="region" aria-label="Book a call">
   <div class="wrap">
-    <p>Get found in every town you serve — two location pages for the price of one</p>
+    <p>Location pages, built and improved over six months</p>
     <a class="btn" href="https://www.patrickinternet.co.uk/book-a-discovery-call/">Book a discovery call</a>
   </div>
 </div>
 
-<script>
-(function () {
-  var SETUP = 1275;      // placeholder, previously listed
-  var PAGE = 50;         // placeholder, previously listed
-  var MIN = 10;
-  var MAX = 80;
-  var STEP = 2;
-  var pages = 30;
-
-  function gbp(n) {
-    return "£" + Math.round(n).toLocaleString("en-GB");
-  }
-  function quote(totalPages) {
-    if (totalPages % 2 !== 0) throw new Error("totalPages must be even");
-    var paid = totalPages / 2;
-    var free = totalPages / 2;
-    var pageCost = paid * PAGE;
-    var saving = free * PAGE;
-    var total = SETUP + pageCost;
-    return {
-      totalPages: totalPages,
-      paid: paid,
-      free: free,
-      pageCost: pageCost,
-      saving: saving,
-      setup: SETUP,
-      total: total,
-      effectivePerPage: total / totalPages
-    };
-  }
-  // Self-check so pack maths cannot drift
-  (function testMath() {
-    var q = quote(30);
-    if (q.paid !== 15 || q.free !== 15 || q.pageCost !== 750 || q.saving !== 750 || q.total !== 2025) {
-      console.error("Offer math failed", q);
-    }
-    for (var n = MIN; n <= MAX; n += STEP) {
-      var r = quote(n);
-      if (r.paid + r.free !== n) console.error("Split mismatch", n);
-      if (r.pageCost + r.setup !== r.total) console.error("Total mismatch", n);
-      if (r.saving !== r.free * PAGE) console.error("Saving mismatch", n);
-    }
-  })();
-
-  var tally = document.getElementById("tally");
-  var output = document.getElementById("pages-output");
-  var cta = document.getElementById("offer-cta");
-  var packs = [].slice.call(document.querySelectorAll(".pack"));
-
-  function render() {
-    var q = quote(pages);
-    output.textContent = q.totalPages + " locations";
-    tally.innerHTML =
-      "<li><span>Research and setup (placeholder)</span><span>" + gbp(q.setup) + "*</span></li>" +
-      "<li><span>" + q.paid + " location pages at " + gbp(PAGE) + "* each</span><span>" + gbp(q.pageCost) + "*</span></li>" +
-      "<li><span>" + q.free + " location pages free (buy one, get one free)</span><span>" + gbp(0) + "</span></li>" +
-      "<li class=\"save\"><span>You save on pages</span><span>−" + gbp(q.saving) + "*</span></li>" +
-      "<li class=\"total\"><span>Draft total for " + q.totalPages + " pages</span><span>" + gbp(q.total) + "*</span></li>" +
-      "<li class=\"placeholder\"><span>*" + gbp(q.setup) + " setup and " + gbp(PAGE) + " per page are placeholders, based on previously listed prices, excluding VAT, and must be confirmed. You pay for " + q.paid + " pages and receive " + q.free + " more under two-for-one.</span><span></span></li>";
-    cta.textContent = "Book a call to confirm this " + q.totalPages + "-page offer";
-    packs.forEach(function (btn) {
-      var on = Number(btn.getAttribute("data-pages")) === pages;
-      btn.classList.toggle("is-active", on);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-  }
-
-  packs.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      pages = Number(btn.getAttribute("data-pages"));
-      render();
-    });
-  });
-  document.getElementById("pages-down").addEventListener("click", function () {
-    pages = Math.max(MIN, pages - STEP);
-    render();
-  });
-  document.getElementById("pages-up").addEventListener("click", function () {
-    pages = Math.min(MAX, pages + STEP);
-    render();
-  });
-  render();
-})();
-</script>
 </body>
 </html>
