@@ -185,39 +185,60 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .mid-cta p{margin:0 0 16px;font-size:18px;font-weight:700;color:var(--dark);max-width:32em;line-height:1.35}
 .mid-cta .btn-wrap{align-items:flex-start}
 
-/* Comparison */
-.table-scroll{overflow-x:auto}
+/* Comparison: compact icon table at every width; on phones the row label spans the full width above its three icon cells */
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.compare-key{
+  display:flex;flex-wrap:wrap;gap:6px 20px;margin:-16px 0 20px;padding:0;list-style:none;
+  font-size:14px;color:var(--text);
+}
+.compare-key li{display:flex;align-items:center;gap:6px}
+.compare-key .ico{width:18px;height:18px}
 .compare-table{
-  width:100%;border-collapse:collapse;font-size:16px;background:#fff;
+  width:100%;table-layout:fixed;border-collapse:collapse;
+  font-size:16px;background:#fff;
 }
 .compare-table th,.compare-table td{
-  padding:16px;text-align:left;vertical-align:top;
+  padding:14px 12px;text-align:center;vertical-align:middle;
   border-bottom:1px solid var(--line);
 }
 .compare-table thead th{
-  font-size:15px;font-weight:700;color:var(--dark);background:var(--blue-light);
-  border-bottom:2px solid var(--blue);
+  font-size:16px;font-weight:700;line-height:1.25;color:var(--dark);
+  background:#fff;border-bottom:2px solid var(--line);
+  vertical-align:bottom;
 }
-.compare-table thead th:last-child{background:var(--green-light);border-bottom-color:var(--green)}
-.compare-table td:last-child{font-weight:700;color:var(--dark)}
-.compare-table tbody th{font-weight:700;color:var(--dark);width:22%;background:#fff}
+.compare-table thead th.lbl{text-align:left}
+.compare-table thead th.ours{background:var(--blue);color:#fff;border-bottom-color:var(--blue)}
+.compare-table tbody th{
+  text-align:left;font-weight:700;color:var(--dark);width:28%;
+}
+.compare-table .ours{background:#e8f1f7}
 .compare-table tbody tr:last-child th,.compare-table tbody tr:last-child td{border-bottom:0}
-/* On phones the comparison stacks, so every column is readable without sideways scrolling */
+.ico{display:block;width:26px;height:26px;margin:0 auto}
+.cap{display:block;margin-top:4px;font-size:14px;line-height:1.3;color:var(--text);font-weight:400}
+td.ours .cap{font-weight:700;color:var(--dark)}
 @media (max-width:699px){
-  .table-scroll{overflow-x:visible}
-  .compare-table,.compare-table tbody,.compare-table tr,.compare-table th,.compare-table td{display:block;width:100%}
-  .compare-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .compare-table tbody tr{padding:20px 0;border-bottom:1px solid var(--line)}
-  .compare-table tbody tr:first-child{padding-top:0}
-  .compare-table tbody tr:last-child{border-bottom:0;padding-bottom:0}
-  .compare-table tbody th{width:auto;padding:0 0 12px;border-bottom:0;font-size:18px;background:transparent}
-  .compare-table td{padding:0 0 12px;border-bottom:0;font-size:16px}
-  .compare-table td:last-child{padding-bottom:0}
-  .compare-table td::before{
-    content:attr(data-label);display:block;margin:0 0 2px;
-    font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  .compare-table,.compare-table thead,.compare-table tbody{display:block}
+  .compare-table thead tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .compare-table thead th.lbl{
+    position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;
   }
-  .compare-table td:last-child::before{color:var(--blue)}
+  .compare-table thead th{padding:10px 4px;font-size:14px}
+  .compare-table tbody tr{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    border-bottom:1px solid var(--line);
+  }
+  .compare-table tbody tr:last-child{border-bottom:0}
+  .compare-table tbody th{
+    grid-column:1 / -1;width:auto;
+    padding:14px 12px 8px;text-align:left;font-size:16px;border-bottom:0;
+  }
+  .compare-table tbody td{padding:4px 4px 14px;border-bottom:0}
+  .compare-table tbody td.ours{padding-bottom:14px}
+  .ico{width:24px;height:24px}
+  .cap{font-size:13px}
 }
 
 /* Reviews */
@@ -530,56 +551,53 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
     <div class="wrap">
       <h2>How this compares with the usual alternatives</h2>
       <p class="section-intro">Most businesses in your position are choosing between one catch-all page, having a set of location pages written once, or doing it themselves. Here’s how the six-month programme sits against those.</p>
-      <div class="table-scroll">
-        <table class="compare-table">
+      <ul class="compare-key" aria-label="Key to the symbols">
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#67b265"/><path d="M6.8 12.4l3.4 3.4 7-7.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Yes</li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.6" fill="#fff" stroke="#8a949b" stroke-width="2.2"/><path d="M7.2 12h9.6" fill="none" stroke="#5c6770" stroke-width="2.6" stroke-linecap="round"/></svg> Partly or varies</li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#dfe3e6"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#4f5b63" stroke-width="2.4" stroke-linecap="round"/></svg> No</li>
+      </ul>
+      <table class="compare-table">
           <thead>
             <tr>
-              <th scope="col">What you get</th>
-              <th scope="col">One generic page</th>
-              <th scope="col">Location pages written once</th>
-              <th scope="col">Patrick Internet six-month programme</th>
+              <th scope="col" class="lbl">What you get</th>
+              <th scope="col" class="ours">Our programme</th>
+              <th scope="col">Generic page</th>
+              <th scope="col">Written once</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row">Content for each town you serve</th>
-              <td data-label="One generic page">No — the homepage or a single service page has to cover everything</td>
-              <td data-label="Location pages written once">Yes — a page’s worth of content for each location</td>
-              <td data-label="Patrick Internet six-month programme">Yes — written content for each location you genuinely serve, delivered in four monthly batches</td>
+              <td class="ours"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#67b265"/><path d="M6.8 12.4l3.4 3.4 7-7.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Yes. </span><span class="cap">Every location</span></td>
+              <td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#dfe3e6"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#4f5b63" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr-only">No. </span><span class="cap">One page for all</span></td>
+              <td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#67b265"/><path d="M6.8 12.4l3.4 3.4 7-7.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Yes. </span><span class="cap">One per location</span></td>
             </tr>
             <tr>
               <th scope="row">Written for real local searches</th>
-              <td data-label="One generic page">Only for the place you’re based</td>
-              <td data-label="Location pages written once">Varies; thin “town name” copies are common</td>
-              <td data-label="Patrick Internet six-month programme">Each page is written around service, location and search intent — not a find-and-replace template</td>
+              <td class="ours"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#67b265"/><path d="M6.8 12.4l3.4 3.4 7-7.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Yes. </span><span class="cap">Service and location</span></td>
+              <td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#dfe3e6"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#4f5b63" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr-only">No. </span><span class="cap">Home town only</span></td>
+              <td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.6" fill="#fff" stroke="#8a949b" stroke-width="2.2"/><path d="M7.2 12h9.6" fill="none" stroke="#5c6770" stroke-width="2.6" stroke-linecap="round"/></svg><span class="sr-only">Partly. </span><span class="cap">Often copies</span></td>
             </tr>
             <tr>
               <th scope="row">Works with your website</th>
-              <td data-label="One generic page">Yes</td>
-              <td data-label="Location pages written once">Depends on the provider</td>
-              <td data-label="Patrick Internet six-month programme">Yes — written content for any website: a CSV and plugin for WordPress, or a CSV, plain text or Markdown for other platforms</td>
+              <td class="ours"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#67b265"/><path d="M6.8 12.4l3.4 3.4 7-7.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Yes. </span><span class="cap">Any website</span></td>
+              <td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#67b265"/><path d="M6.8 12.4l3.4 3.4 7-7.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Yes. </span></td>
+              <td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10.6" fill="#fff" stroke="#8a949b" stroke-width="2.2"/><path d="M7.2 12h9.6" fill="none" stroke="#5c6770" stroke-width="2.6" stroke-linecap="round"/></svg><span class="sr-only">Partly. </span><span class="cap">Depends on provider</span></td>
             </tr>
             <tr>
               <th scope="row">Checked after the pages go live</th>
-              <td data-label="One generic page">Not usually</td>
-              <td data-label="Location pages written once">Rarely — the job ends at delivery</td>
-              <td data-label="Patrick Internet six-month programme">Yes — each batch is analysed in Google Search Console the month after it’s built</td>
+              <td class="ours"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#67b265"/><path d="M6.8 12.4l3.4 3.4 7-7.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Yes. </span><span class="cap">Every batch</span></td>
+              <td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#dfe3e6"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#4f5b63" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr-only">No. </span><span class="cap">Not usually</span></td>
+              <td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#dfe3e6"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#4f5b63" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr-only">No. </span><span class="cap">Rarely</span></td>
             </tr>
             <tr>
               <th scope="row">Improved over time</th>
-              <td data-label="One generic page">Only if you rewrite it yourself</td>
-              <td data-label="Location pages written once">Only if you order more work</td>
-              <td data-label="Patrick Internet six-month programme">Yes — each batch is improved, and lessons from earlier batches shape how later ones are written</td>
-            </tr>
-            <tr>
-              <th scope="row">How you pay</th>
-              <td data-label="One generic page">Cheap, but you’re invisible in most of your patch</td>
-              <td data-label="Location pages written once">Usually a one-off fee for the writing</td>
-              <td data-label="Patrick Internet six-month programme">A fixed monthly fee for six months, agreed on your discovery call</td>
+              <td class="ours"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#67b265"/><path d="M6.8 12.4l3.4 3.4 7-7.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">Yes. </span><span class="cap">Every batch</span></td>
+              <td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#dfe3e6"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#4f5b63" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr-only">No. </span><span class="cap">If you rewrite it</span></td>
+              <td><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#dfe3e6"/><path d="M8 8l8 8M16 8l-8 8" fill="none" stroke="#4f5b63" stroke-width="2.4" stroke-linecap="round"/></svg><span class="sr-only">No. </span><span class="cap">If you order more</span></td>
             </tr>
           </tbody>
         </table>
-      </div>
     </div>
   </section>
 
